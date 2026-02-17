@@ -1,0 +1,25 @@
+{
+  "name": "drevo-globus",
+  "version": "1.0.0",
+  "description": "Family tree globe visualization",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "convert": "node scripts/convert-gedcom.js",
+    "deploy": "vite build && npx wrangler pages deploy dist --project-name drevo-globus"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.10.0",
+    "gedcom": "^2.0.2",
+    "maplibre-gl": "^5.16.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-map-gl": "^8.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "vite": "^7.3.1"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Schema reference for override JSON files in data/overrides/. Files are merged alphabetically; last value wins for scalars, arrays are combined.",
+
+  "type": "object",
+  "required": ["locations"],
+  "properties": {
+    "locations": {
+      "type": "object",
+      "description": "Map of person IDs to person entries. IDs use @NAME@ format.",
+      "patternProperties": {
+        "^@.+@$": {
+          "type": "object",
+          "properties": {
+
+            "name":       { "type": "string", "description": "Explicit display name override. If omitted, synthesized from structured fields: givenName middleName patronymic \"nickname\" (altName) surname surname2 suffix" },
+            "sex":        { "type": "string", "enum": ["M", "F"], "description": "Biological sex" },
+            "photo":      { "type": "string", "format": "uri", "description": "URL to a portrait photo" },
+            "links":      {
+              "type": "array",
+              "items": { "type": "string", "format": "uri" },
+              "description": "External URLs (Find A Grave, Ancestry, Wikipedia, etc.)"
+            },
+
+            "givenName":  { "type": "string", "description": "First/given name: 'Juana', 'Alexandr', 'Ludwig Adolf Peter'" },
+            "middleName": { "type": "string", "description": "Non-patronymic middle name" },
+            "patronymic": { "type": "string", "description": "Slavic patronymic: 'Grigoryevich', 'Alexandrovna'" },
+            "nickname":   { "type": "string", "description": "Informal name or alias. Rendered in quotes in synthesized display name" },
+            "altName":    { "type": "string", "description": "Alternate full name (e.g. religious name). Rendered in parentheses in synthesized display name" },
+            "surname":    { "type": "string", "description": "Primary surname the person is known by, particles included: 'Puente', 'von Sayn-Wittgenstein'. Culturally determined: maiden name for American women, married name for Russian/European women" },
+            "surname2":   { "type": "string", "description": "Secondary surname (Spanish maternal): 'Gonzalez'" },
+            "maidenName": { "type": "string", "description": "Birth surname before marriage, for cultures where married name is primary (Russian, German, etc.). Rendered as '(née X)' in synthesized display name. Not used for American/British women where surname already is the birth name" },
+            "suffix":     { "type": "string", "description": "Generational or honorific suffix: 'IV', 'III', 'Jr.', 'Sr.'" },
+
+            "locs": {
+              "type": "array",
+              "description": "Life events. birth/death are unique (overwrite); other types append.",
+              "items": {
+                "type": "object",
+                "required": ["type"],
+                "properties": {
+                  "type":   { "type": "string", "enum": ["birth", "death", "marriage", "event"], "description": "Event type" },
+                  "place":  { "type": "string", "description": "Place name, comma-separated segments: 'Chicago, Illinois, USA'" },
+                  "year":   { "type": "integer", "description": "4-digit year" },
+                  "month":  { "type": "integer", "minimum": 1, "maximum": 12 },
+                  "day":    { "type": "integer", "minimum": 1, "maximum": 31 },
+                  "spouse": { "type": "string", "description": "Spouse display name (for marriage events)" },
+                  "notes":  { "type": "string", "description": "Freeform annotation: 'arrived', 'immigrated'" }
+                }
+              }
+            },
+
+            "relations": {
+              "type": "array",
+              "description": "Family links using 'my X is Y' semantics: ['father', '@ID@'] means 'my father is @ID@'.",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  { "type": "string", "enum": ["father", "mother", "son", "daughter", "husband", "wife"] },
+                  { "type": "string", "pattern": "^@.+@$" }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "$defs": {
+    "_examples": {
+      "full_entry": {
+        "@JUAN_FLORES@": {
+          "sex": "M",
+          "photo": "https://example.com/photo.jpg",
+          "links": ["https://www.findagrave.com/memorial/12345"],
+          "givenName": "Juan",
+          "surname": "Flores",
+          "surname2": "Medellin",
+          "locs": [
+            { "type": "birth", "place": "Madero, Tamaulipas, Mexico", "year": 1957 },
+            { "type": "marriage", "place": "Chicago, Illinois, USA", "year": 1983, "spouse": "Juana Puente Gonzalez" },
+            { "type": "event", "place": "McLennan County, Texas, USA", "year": 1980, "notes": "arrived" },
+            { "type": "death", "place": "Chicago, Illinois, USA", "year": 2018, "month": 2, "day": 25 }
+          ],
+          "relations": [
+            ["father", "@LEOBARDO_FLORES@"],
+            ["mother", "@MARIA_MEDELLIN@"],
+            ["wife", "@JUANA_PUENTE@"],
+            ["daughter", "@YOLANDA_FLORES@"]
+          ]
+        }
+      },
+      "minimal_entry": {
+        "@I_12345@": {
+          "name": "Gregory Trubetskoy",
+          "locs": [
+            { "type": "event", "place": "Vienna, Virginia, USA", "year": 2000 }
+          ]
+        }
+      },
+      "slavic_structured": {
+        "$comment": "Synthesized name: 'Alexandr Grigoryevich Trubetskoy'",
+        "@I_67890@": {
+          "givenName": "Alexandr",
+          "patronymic": "Grigoryevich",
+          "surname": "Trubetskoy"
+        }
+      },
+      "spanish_structured": {
+        "$comment": "Synthesized name: 'Juana Puente Gonzalez'",
+        "@JUANA_PUENTE@": {
+          "givenName": "Juana",
+          "surname": "Puente",
+          "surname2": "Gonzalez"
+        }
+      },
+      "germanic_structured": {
+        "$comment": "Synthesized name: 'Ludwig Adolf Peter von Sayn-Wittgenstein'",
+        "@I_99999@": {
+          "givenName": "Ludwig Adolf Peter",
+          "surname": "von Sayn-Wittgenstein"
+        }
+      },
+      "with_suffix": {
+        "$comment": "Synthesized name: 'Joseph Urbano IV'",
+        "@JOSEPH_URBANO_IV@": {
+          "givenName": "Joseph",
+          "surname": "Urbano",
+          "suffix": "IV"
+        }
+      },
+      "with_nickname_and_altname": {
+        "$comment": "Synthesized name: 'Joseph \"Joe\" (Jose) Urbano Sr.'",
+        "@EXAMPLE@": {
+          "givenName": "Joseph",
+          "nickname": "Joe",
+          "altName": "Jose",
+          "surname": "Urbano",
+          "suffix": "Sr."
+        }
+      }
+    },
+
+    "_merge_rules": {
+      "scalars_last_wins": ["name", "sex", "photo", "givenName", "middleName", "patronymic", "nickname", "altName", "surname", "surname2", "maidenName", "suffix"],
+      "arrays_combined": ["links", "relations"],
+      "locs_birth_death_replaced": "birth and death entries overwrite previous; other types append (duplicates skipped)"
+    }
+  }
+}

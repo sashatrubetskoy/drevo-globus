@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700&display=swap');
+
+/* Family Tree Panel - Desktop */
+.family-tree-panel {
+  position: fixed;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  height: 500px;
+  width: 65%;
+  background: rgba(0, 0, 0, 0.85);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  border-radius: 12px 12px 0 0;
+}
+
+.family-tree-panel-open {
+  transform: translateY(0);
+}
+
+.tree-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tree-panel-title {
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tree-panel-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.tree-panel-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.tree-panel-content {
+  flex: 1;
+  min-height: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Toggle button - Desktop */
+.tree-toggle-btn {
+  position: fixed;
+  bottom: 0;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 16;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: bottom 0.3s ease, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tree-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.tree-toggle-btn-active {
+  bottom: 500px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tree-toggle-text {
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Tree node styles */
+.tree-person-node {
+  min-width: 60px;
+  max-width: 120px;
+  min-height: 36px;
+  padding: 4px 6px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #888;
+  border-radius: 4px;
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+  position: relative;
+  transition: box-shadow 0.15s, transform 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+}
+
+.tree-person-node:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-1px);
+}
+
+.tree-person-node-selected {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.tree-person-node-spouse {
+  opacity: 0.85;
+}
+
+.tree-person-name {
+  font-family: 'Roboto Condensed', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  line-height: 1.25;
+  white-space: pre-line;
+}
+
+.tree-expand-btn {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1a73e8;
+  color: #fff;
+  border: 1px solid #fff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s, transform 0.15s;
+  line-height: 1;
+  padding: 0;
+}
+
+.tree-expand-btn:hover {
+  background: #1557b0;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.tree-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Marriage node - small invisible connector */
+.tree-marriage-node {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+
+/* ReactFlow overrides */
+.react-flow__controls {
+  bottom: 10px;
+  left: 10px;
+}
+
+.react-flow__controls-button {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  fill: #fff;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* Dark background for ReactFlow canvas */
+.react-flow {
+  background: transparent !important;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .tree-toggle-btn {
+    display: none;
+  }
+
+  .tree-toggle-btn-mobile {
+    display: flex;
+    position: fixed;
+    bottom: 20px;
+    right: 10px;
+    top: auto;
+    transform: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding: 0;
+    z-index: 10;
+  }
+
+  .tree-toggle-btn-mobile.tree-toggle-btn-active {
+    display: none;
+  }
+
+  .family-tree-panel-mobile.family-tree-panel-open {
+    z-index: 30;
+  }
+
+  .family-tree-panel {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    transform: translateX(100%);
+    box-shadow: none;
+    background: rgba(0, 0, 0, 0.92);
+  }
+
+  .family-tree-panel-mobile {
+    bottom: 0;
+  }
+
+  .family-tree-panel-open {
+    transform: translateY(0);
+  }
+
+  .tree-panel-header {
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  }
+
+  .tree-panel-close {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    font-size: 28px;
+  }
+
+  .tree-person-node {
+    min-width: 50px;
+    max-width: 100px;
+    min-height: 32px;
+    padding: 3px 5px;
+  }
+
+  .tree-person-name {
+    font-size: 10px;
+  }
+}
+

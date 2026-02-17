@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Processed data (can be regenerated)
+data/processed/*
+!data/processed/.gitkeep
+
+# Personal data — your GEDCOM, overrides, raw research, translation dicts
+# The directory structure is kept via .gitkeep files so new users know where to put things
+data/*.ged
+data/rawdata/*
+!data/rawdata/.gitkeep
+data/overrides/*
+!data/overrides/.gitkeep
+!data/overrides/SCHEMA.json
+data/names-ru.json
+data/place-names-ru.json
+
+# Cloudflare Pages middleware (personal deploy config)
+functions/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# IDE / tool config
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
